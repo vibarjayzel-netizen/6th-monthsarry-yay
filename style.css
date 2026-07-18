@@ -1,0 +1,293 @@
+/* Reset and Base Styles */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: linear-gradient(135deg, #fffcf0 0%, #ffebae 100%);
+    font-family: 'Inter', sans-serif;
+    color: #4a3b40;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Envelope Structure */
+.envelope-wrapper {
+    position: relative;
+    width: 280px;
+    height: 200px;
+    cursor: pointer;
+    transition: transform 0.5s, opacity 0.5s;
+    z-index: 20;
+}
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background-color: #ffd15c;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 10px 25px rgba(224, 150, 24, 0.25);
+}
+.flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 140px solid transparent;
+    border-right: 140px solid transparent;
+    border-top: 110px solid #f0ba35;
+    transform-origin: top;
+    transition: transform 0.4s ease-in-out;
+    z-index: 4;
+}
+.pocket {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 140px solid #ffd15c;
+    border-right: 140px solid #ffd15c;
+    border-bottom: 100px solid #e2aa21;
+    border-radius: 0 0 12px 12px;
+    z-index: 3;
+}
+.letter-preview {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    right: 30px;
+    height: 100px;
+    background: #fff;
+    border-radius: 6px;
+    padding: 15px;
+    z-index: 2;
+    transition: transform 0.6s ease-in-out;
+}
+.preview-line {
+    height: 6px;
+    background: #fff4d4;
+    margin-bottom: 10px;
+    border-radius: 3px;
+}
+.preview-line.short { width: 60%; }
+
+.open-badge {
+    position: absolute;
+    bottom: -45px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.85);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    color: #b07e03;
+    font-weight: 500;
+    white-space: nowrap;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    animation: pulse 2s infinite;
+}
+
+.envelope-wrapper.open .flap { transform: rotateX(180deg); z-index: 1; }
+.envelope-wrapper.open .letter-preview { transform: translateY(-80px); }
+.envelope-wrapper.open { transform: scale(0.9); opacity: 0; }
+
+/* Display Canvas Layout */
+.video-screen-container {
+    display: none;
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    text-align: center;
+    max-width: 500px;
+    width: 100%;
+    z-index: 15;
+}
+.video-screen-container.show {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.pixel-monitor {
+    background: #2b221f;
+    border: 10px solid #54433f;
+    border-radius: 16px;
+    padding: 35px 20px;
+    width: 100%;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.screen-glare {
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 50%;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.04) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 5;
+}
+
+.anniversary-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 15px;
+    color: #ffd15c;
+    margin-bottom: 35px;
+    line-height: 1.6;
+    text-shadow: 2px 2px #4a3400;
+}
+
+/* Drawing Art Scene */
+.art-scene {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    background: #1c1513;
+    padding: 30px 15px;
+    border-radius: 8px;
+    border: 3px solid #3d2f2b;
+}
+
+.scene-sunflower {
+    font-size: 36px;
+    animation: sway 4s ease-in-out infinite;
+}
+.scene-sunflower.side-left { transform-origin: bottom left; }
+.scene-sunflower.side-right { transform-origin: bottom right; animation-delay: 2s; }
+
+.pixel-couple {
+    display: flex;
+    align-items: flex-end;
+    position: relative;
+    height: 110px;
+}
+
+.avatar {
+    position: relative;
+    width: 60px;
+    height: 100px;
+}
+
+.face {
+    position: absolute;
+    top: 25px; left: 10px;
+    width: 40px; height: 35px;
+    background: #ffd6b3;
+    border-radius: 2px;
+    z-index: 3;
+}
+
+.shirt {
+    position: absolute;
+    bottom: 0; left: 8px;
+    width: 44px; height: 42px;
+    border-radius: 4px 4px 0 0;
+    z-index: 2;
+}
+.red-shirt { background: #e05353; }
+.blue-shirt { background: #4ca3dd; }
+
+/* Curly Hair Geometry */
+.curly-girl .hair-curly {
+    position: absolute;
+    top: 5px; left: 2px;
+    width: 56px; height: 60px;
+    background: #4a311b;
+    border-radius: 12px;
+    box-shadow: 
+        -4px 10px 0 #4a311b, 
+        4px 10px 0 #4a311b,
+        -2px 25px 0 #362211,
+        2px 25px 0 #362211;
+    z-index: 4;
+}
+
+/* Hush Cut Hair Geometry */
+.hush-cut-girl .hair-hush {
+    position: absolute;
+    top: 8px; left: 5px;
+    width: 50px; height: 55px;
+    background: #242433;
+    border-radius: 8px 8px 4px 4px;
+    box-shadow: 
+        -6px 12px 0 #242433, 
+        6px 12px 0 #242433,
+        -8px 26px 0 #1c1c29,
+        8px 26px 0 #1c1c29;
+    z-index: 4;
+}
+
+/* Holding Hands Interface Link */
+.holding-hands-joint {
+    position: relative;
+    width: 50px;
+    height: 40px;
+}
+
+.pixel-arms {
+    position: absolute;
+    bottom: 12px;
+    left: -6px;
+    width: 62px;
+    height: 10px;
+    background: #ffd6b3;
+    border-top: 3px solid #3a2512;
+    border-bottom: 3px solid #3a2512;
+    z-index: 5;
+}
+
+.sparkle-heart {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 18px;
+    animation: sparkle 1.5s infinite ease-in-out;
+}
+
+/* Ambient Background Animations */
+.background-elements span {
+    position: absolute;
+    font-size: 24px;
+    opacity: 0.15;
+    animation: float 6s ease-in-out infinite;
+}
+.background-elements span:nth-child(1) { top: 10%; left: 10%; animation-delay: 0s; }
+.background-elements span:nth-child(2) { top: 20%; right: 12%; animation-delay: 1.5s; }
+.background-elements span:nth-child(3) { bottom: 15%; left: 8%; animation-delay: 3s; }
+.background-elements span:nth-child(4) { bottom: 25%; right: 15%; animation-delay: 4.5s; }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(15deg); }
+}
+@keyframes pulse {
+    0%, 100% { transform: translateX(-50%) scale(1); }
+    50% { transform: translateX(-50%) scale(1.05); }
+}
+@keyframes sway {
+    0%, 100% { transform: rotate(0deg); }
+    50% { transform: rotate(10deg); }
+}
+@keyframes sparkle {
+    0%, 100% { opacity: 0.4; transform: translateX(-50%) scale(0.9); }
+    50% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+}
+
+@media (max-width: 480px) {
+    .anniversary-title { font-size: 12px; }
+    .art-scene { gap: 8px; padding: 20px 5px; }
+    .scene-sunflower { font-size: 28px; }
+}
