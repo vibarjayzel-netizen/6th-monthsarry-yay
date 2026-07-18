@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 6th Monthsary! 🤍</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="background-elements">
+        <span>🌻</span>
+        <span>✨</span>
+        <span>🌻</span>
+        <span>✨</span>
+    </div>
+
+    <!-- Envelope Wrapper -->
+    <div class="envelope-wrapper" id="envelopeWrapper">
+        <div class="envelope" onclick="openLetter()">
+            <div class="flap"></div>
+            <div class="pocket"></div>
+            <div class="letter-preview">
+                <div class="preview-line"></div>
+                <div class="preview-line short"></div>
+            </div>
+            <div class="open-badge">Click to Open ✨</div>
+        </div>
+    </div>
+
+    <!-- Pixel Art Drawing Canvas -->
+    <div class="video-screen-container" id="videoScreenContainer">
+        <div class="pixel-monitor">
+            <div class="screen-glare"></div>
+            
+            <!-- Exactly your requested text -->
+            <h2 class="anniversary-title">Happy 6th monthsarry, love!</h2>
+
+            <!-- The Drawing Container -->
+            <div class="art-scene">
+                <span class="scene-sunflower side-left">🌻</span>
+                
+                <div class="pixel-couple">
+                    <!-- Curly Hair Girl -->
+                    <div class="avatar curly-girl">
+                        <div class="hair-curly"></div>
+                        <div class="face"></div>
+                        <div class="shirt red-shirt"></div>
+                    </div>
+                    
+                    <!-- Connected Joined Hands -->
+                    <div class="holding-hands-joint">
+                        <div class="sparkle-heart">✨</div>
+                        <div class="pixel-arms"></div>
+                    </div>
+
+                    <!-- Hush Cut Girl -->
+                    <div class="avatar hush-cut-girl">
+                        <div class="hair-hush"></div>
+                        <div class="face"></div>
+                        <div class="shirt blue-shirt"></div>
+                    </div>
+                </div>
+
+                <span class="scene-sunflower side-right">🌻</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openLetter() {
+            const envelopeWrapper = document.getElementById('envelopeWrapper');
+            const videoScreenContainer = document.getElementById('videoScreenContainer');
+            
+            envelopeWrapper.classList.add('open');
+            
+            setTimeout(() => {
+                envelopeWrapper.style.display = 'none';
+                videoScreenContainer.classList.add('show');
+            }, 1200);
+        }
+    </script>
+
+</body>
+</html>
